@@ -1,0 +1,720 @@
+/* Variables globales : couleurs, bordures et ombres réutilisées sur tout le site */
+:root {
+  --fonce: #141414;
+  --texte: #2f2f2f;
+  --discret: #707070;
+  --clair: #fff7f4;
+  --blanc: #ffffff;
+  --accent: #ee1c47;
+  --accent-fonce: #bd1234;
+  --bordure: #ece3df;
+  --ombre: 0 18px 45px rgba(20, 20, 20, 0.10);
+}
+
+/* Réinitialisation simple pour éviter les marges par défaut du navigateur */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Style général de la page */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--texte);
+  background: var(--blanc);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+/* En-tête fixe : reste visible en haut pendant le scroll */
+.entete-site {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 8%;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+/* Logo : affiche l’image si elle existe, sinon le fallback MT dans le HTML */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  color: var(--fonce);
+}
+
+.logo img {
+  width: 78px;
+  height: 52px;
+  object-fit: contain;
+}
+
+.logo-remplacement {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--fonce);
+  color: var(--blanc);
+  font-weight: 800;
+}
+
+/* Menu desktop : liens alignés horizontalement */
+.menu-navigation {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  color: var(--fonce);
+  font-weight: 600;
+}
+
+.menu-navigation a {
+  transition: color 0.25s ease;
+}
+
+.menu-navigation a:hover {
+  color: var(--accent);
+}
+
+.actions-entete {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Boutons principaux : même forme arrondie pour garder une identité visuelle cohérente */
+.bouton-whatsapp,
+.bouton-principal,
+.bouton-secondaire,
+.bouton-commande {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  font-weight: 700;
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.bouton-whatsapp,
+.bouton-principal,
+.bouton-commande {
+  background: var(--accent);
+  color: var(--blanc);
+}
+
+.bouton-whatsapp {
+  padding: 10px 16px;
+}
+
+.bouton-principal,
+.bouton-secondaire {
+  padding: 13px 22px;
+}
+
+.bouton-commande {
+  width: 100%;
+  padding: 12px 16px;
+}
+
+.bouton-secondaire {
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: var(--blanc);
+}
+
+.bouton-whatsapp:hover,
+.bouton-principal:hover,
+.bouton-commande:hover {
+  background: var(--accent-fonce);
+  transform: translateY(-2px);
+}
+
+.bouton-secondaire:hover {
+  border-color: var(--blanc);
+  transform: translateY(-2px);
+}
+
+/* Bouton hamburger : masqué sur desktop, affiché sur mobile */
+.bouton-icone {
+  display: none;
+  border: 0;
+  background: var(--fonce);
+  color: var(--blanc);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 26px;
+}
+
+/* Section d’accueil : image de fond + dégradé sombre pour rendre le texte lisible */
+.section-accueil {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 150px 8% 80px;
+  background: linear-gradient(105deg, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.25)), url('photonormal/ted3.jpg');
+  background-size: cover;
+  background-position: center;
+  color: var(--blanc);
+}
+
+.contenu-accueil {
+  position: relative;
+  max-width: 680px;
+  z-index: 1;
+}
+
+.surtitre {
+  color: var(--accent);
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.section-accueil h1 {
+  font-size: clamp(2.8rem, 7vw, 5.6rem);
+  line-height: 0.95;
+  margin-bottom: 22px;
+}
+
+.texte-accueil {
+  max-width: 560px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 1.08rem;
+  margin-bottom: 28px;
+}
+
+.boutons-accueil {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* Espacement commun à toutes les grandes sections */
+section {
+  padding: 90px 8%;
+}
+
+/* Titres de sections centrés */
+.entete-section {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 42px;
+}
+
+.entete-section h2,
+.section-apropos h2 {
+  color: var(--fonce);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.1;
+}
+
+.avec-actions {
+  max-width: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  text-align: left;
+}
+
+/* Zone de recherche et filtre catégorie */
+.outils-produits {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.label-recherche {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.outils-produits input,
+.outils-produits select {
+  min-height: 44px;
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+  padding: 0 16px;
+  outline: none;
+  background: var(--blanc);
+}
+
+/* Grilles réutilisées pour collections, produits et contacts */
+.grille-collections,
+.grille-produits,
+.grille-contact {
+  display: grid;
+  gap: 24px;
+}
+
+.grille-collections {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.carte-collection,
+.carte-contact {
+  padding: 32px;
+  background: var(--clair);
+  border: 1px solid var(--bordure);
+  border-radius: 24px;
+  box-shadow: var(--ombre);
+}
+
+.carte-collection i,
+.carte-contact i {
+  display: inline-flex;
+  width: 52px;
+  height: 52px;
+  align-items: center;
+  justify-content: center;
+  background: var(--blanc);
+  color: var(--accent);
+  border-radius: 50%;
+  font-size: 28px;
+  margin-bottom: 18px;
+}
+
+.carte-collection h3,
+.carte-contact h3 {
+  color: var(--fonce);
+  margin-bottom: 8px;
+}
+
+.section-produits {
+  background: #fffdfc;
+}
+
+.grille-produits {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Carte produit : bloc complet avec image, prix, description et bouton WhatsApp */
+.carte-produit {
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--ombre);
+  transition: transform 0.25s ease;
+}
+
+.carte-produit:hover {
+  transform: translateY(-6px);
+}
+
+.image-produit {
+  position: relative;
+  min-height: 300px;
+  background: linear-gradient(135deg, #f1e7e2, #fff7f4);
+  overflow: hidden;
+}
+
+.image-produit img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+/* Placeholder utilisé quand la vraie photo produit n’est pas encore disponible */
+.image-temporaire {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--discret);
+  font-weight: 700;
+}
+
+.etiquette {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--blanc);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.infos-produit {
+  padding: 22px;
+}
+
+.infos-produit h3 {
+  color: var(--fonce);
+  min-height: 54px;
+  margin-bottom: 8px;
+}
+
+.prix {
+  color: var(--accent);
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.description {
+  color: var(--discret);
+  min-height: 50px;
+  margin-bottom: 18px;
+}
+
+/* Message affiché quand aucun produit ne correspond aux filtres */
+.message-vide {
+  display: none;
+  text-align: center;
+  color: var(--discret);
+  margin-top: 24px;
+  font-weight: 700;
+}
+
+/* Section à propos avec fond sombre pour créer une séparation visuelle */
+.section-apropos {
+  background: var(--fonce);
+  color: var(--blanc);
+}
+
+.contenu-apropos {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.section-apropos h2 {
+  color: var(--blanc);
+  margin-bottom: 18px;
+}
+
+.section-apropos p:not(.surtitre) {
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 1.05rem;
+}
+
+.points-apropos {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.points-apropos span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.10);
+}
+
+.points-apropos i {
+  color: var(--accent);
+}
+
+.grille-contact {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.carte-contact {
+  text-align: center;
+}
+
+.carte-contact a {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Pied de page */
+.pied-page {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 26px 8%;
+  color: var(--blanc);
+  background: var(--fonce);
+}
+
+.liens-sociaux {
+  display: flex;
+  gap: 12px;
+}
+
+.liens-sociaux a {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.10);
+  font-size: 22px;
+  transition: background 0.25s ease;
+}
+
+.liens-sociaux a:hover {
+  background: var(--accent);
+}
+
+/* Responsive tablette : 2 produits par ligne */
+@media (max-width: 1100px) {
+  .grille-produits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Responsive mobile : menu déroulant, colonnes empilées */
+@media (max-width: 850px) {
+  .entete-site {
+    padding: 12px 5%;
+  }
+
+  .menu-navigation {
+    position: fixed;
+    top: 76px;
+    right: 5%;
+    left: 5%;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 14px;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: 22px;
+    box-shadow: var(--ombre);
+  }
+
+  .menu-navigation.ouvert {
+    display: flex;
+  }
+
+  .menu-navigation a {
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  .menu-navigation a:hover {
+    background: var(--clair);
+  }
+
+  .bouton-icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .whatsapp-entete {
+    display: none;
+  }
+
+  .avec-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .outils-produits {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .grille-collections,
+  .grille-contact {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Très petits écrans : boutons et cartes sur une seule colonne */
+@media (max-width: 620px) {
+  section {
+    padding: 70px 5%;
+  }
+
+  .section-accueil {
+    padding: 130px 5% 70px;
+  }
+
+  .boutons-accueil {
+    flex-direction: column;
+  }
+
+  .grille-produits {
+    grid-template-columns: 1fr;
+  }
+
+  .pied-page {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+
+.lien-panier {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 800;
+    color: #ee1c47;
+}
+
+#compteur-panier {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #ee1c47;
+    color: #ffffff;
+    font-size: 0.8rem;
+}
+
+.bouton-ajouter-panier {
+    width: 100%;
+    margin-top: 12px;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 16px;
+    background: #141414;
+    color: #ffffff;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.bouton-ajouter-panier:hover {
+    background: #ee1c47;
+    transform: translateY(-2px);
+}
+
+
+
+
+
+
+/*style gestion incription connexion au site*/
+
+.nom-utilisateur {
+    font-weight: 800;
+    color: #ee1c47;
+}
+
+
+
+/* Bouton qui mène vers la boutique complète */
+.zone-bouton-boutique {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+/* Texte du stock affiché sur les cartes produits */
+.stock-produit {
+    color: #707070;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+}
+
+/* Nom de l'utilisateur connecté dans le header */
+.nom-utilisateur {
+    font-weight: 800;
+    color: #ee1c47;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Style boutique.php */
+
+
+/* Zone bouton vers la boutique depuis la page d'accueil */
+.zone-bouton-boutique {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+/* Page boutique */
+.section-boutique {
+    padding: 120px 8% 80px;
+}
+
+/* Texte du stock */
+.stock-produit {
+    color: #707070;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+}
+
+/* Nom de l'utilisateur connecté dans le header */
+.nom-utilisateur {
+    font-weight: 800;
+    color: #ee1c47;
+}
+
+/* Bouton secondaire */
+.bouton-secondaire {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 999px;
+    padding: 13px 22px;
+    background: #141414;
+    color: #ffffff;
+    font-weight: 800;
+    text-decoration: none;
+}

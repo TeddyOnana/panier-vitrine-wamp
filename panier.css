@@ -1,0 +1,656 @@
+/* panier.css */
+/*
+   Ce fichier gère le style de la page panier.
+
+   Il stylise notamment :
+   - l'en-tête du panier
+   - la liste des articles ajoutés au panier
+   - le résumé de commande
+   - le formulaire client
+   - les pages de confirmation
+   - les tableaux de commandes
+   - l'affichage responsive mobile
+*/
+
+
+/*
+   Réinitialisation globale.
+   On enlève les marges et les paddings par défaut du navigateur.
+   box-sizing: border-box permet de mieux contrôler la largeur des éléments.
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/*
+   Style général de la page.
+   On définit la police, la couleur de fond, la couleur du texte
+   et l'espacement entre les lignes.
+*/
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fff7f4;
+    color: #2f2f2f;
+    line-height: 1.6;
+}
+
+
+/*
+   Style général des liens.
+   Les liens ne sont pas soulignés et gardent la couleur du texte parent.
+*/
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/*
+   Les boutons, champs input et textarea utilisent la même police que le body.
+   Cela évite les styles différents imposés par le navigateur.
+*/
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+
+/*
+   En-tête de la page panier.
+   Il contient le logo et la navigation.
+*/
+.entete-panier {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 18px 8%;
+    background: #ffffff;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+
+/*
+   Logo ou nom de la boutique dans l'en-tête.
+*/
+.logo-panier {
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: #141414;
+}
+
+
+/*
+   Navigation du panier.
+   Elle contient les liens comme Accueil, Produits, Panier, etc.
+*/
+.navigation-panier {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-weight: 700;
+}
+
+
+/*
+   Style des liens dans la navigation.
+   inline-flex permet d'aligner une icône et du texte sur la même ligne.
+*/
+.navigation-panier a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+
+/*
+   Lien actif, par exemple le lien "Panier".
+*/
+.lien-actif {
+    color: #ee1c47;
+}
+
+
+/*
+   Petit compteur du panier.
+   Il affiche le nombre d'articles ajoutés au panier.
+*/
+#compteur-panier {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #ee1c47;
+    color: #ffffff;
+    font-size: 0.85rem;
+}
+
+
+/*
+   Conteneur principal de la page panier.
+   Il crée deux colonnes :
+   - gauche : liste des articles
+   - droite : résumé de commande
+*/
+.conteneur-panier {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 28px;
+    padding: 45px 8%;
+}
+
+
+/*
+   Style commun de plusieurs cartes/blocs.
+   Cela évite de répéter le même design plusieurs fois.
+*/
+.zone-panier,
+.resume-commande,
+.carte-confirmation,
+.carte-commande {
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 18px 45px rgba(20, 20, 20, 0.10);
+}
+
+
+/*
+   Bloc principal contenant la liste des articles du panier.
+*/
+.zone-panier {
+    padding: 30px;
+}
+
+
+/*
+   Bloc résumé de commande.
+   position: sticky permet de garder le résumé visible pendant le scroll
+   sur les grands écrans.
+*/
+.resume-commande {
+    padding: 28px;
+    height: fit-content;
+    position: sticky;
+    top: 24px;
+}
+
+
+/*
+   Petit titre décoratif au-dessus d'un titre principal.
+*/
+.petit-titre {
+    color: #ee1c47;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 800;
+}
+
+
+/*
+   Titres principaux du panier et du résumé.
+*/
+.titre-page h1,
+.resume-commande h2 {
+    color: #141414;
+    margin-bottom: 8px;
+}
+
+
+/*
+   Message affiché quand le panier est vide.
+*/
+.message-panier-vide {
+    margin-top: 24px;
+    padding: 18px;
+    text-align: center;
+    color: #707070;
+    background: #fff7f4;
+    border-radius: 18px;
+    font-weight: 700;
+}
+
+
+/*
+   Liste verticale des articles du panier.
+*/
+.liste-articles-panier {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+
+/*
+   Carte d'un article dans le panier.
+   La grille contient :
+   - image
+   - infos produit
+   - quantité
+   - total ligne
+   - bouton supprimer
+*/
+.article-panier {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr) auto auto auto;
+    align-items: center;
+    gap: 16px;
+    padding: 14px;
+    border: 1px solid #ece3df;
+    border-radius: 18px;
+}
+
+
+/*
+   Bloc image d'un article dans le panier.
+*/
+.image-article-panier {
+    width: 90px;
+    height: 90px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff7f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #707070;
+    font-weight: 700;
+}
+
+
+/*
+   Image réelle de l'article.
+   object-fit: cover permet de remplir le bloc sans déformer l'image.
+*/
+.image-article-panier img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/*
+   Nom de l'article.
+*/
+.infos-article-panier h3 {
+    color: #141414;
+    font-size: 1rem;
+}
+
+
+/*
+   Prix de l'article.
+*/
+.infos-article-panier p {
+    color: #ee1c47;
+    font-weight: 800;
+}
+
+
+/*
+   Bloc contenant les boutons + et - de quantité.
+*/
+.controle-quantite {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px;
+    background: #fff7f4;
+    border-radius: 999px;
+}
+
+
+/*
+   Boutons de quantité et bouton supprimer.
+   On enlève la bordure par défaut.
+*/
+.controle-quantite button,
+.bouton-supprimer {
+    border: none;
+    cursor: pointer;
+}
+
+
+/*
+   Boutons + et -.
+*/
+.controle-quantite button {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #141414;
+    color: #ffffff;
+    font-weight: 800;
+}
+
+
+/*
+   Total d'une ligne produit.
+   white-space: nowrap évite que le prix se coupe sur deux lignes.
+*/
+.total-ligne {
+    color: #141414;
+    white-space: nowrap;
+}
+
+
+/*
+   Bouton de suppression d'un article.
+*/
+.bouton-supprimer {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #fff0f3;
+    color: #ee1c47;
+    font-size: 20px;
+}
+
+
+/*
+   Ligne du résumé de commande.
+   Exemple : total articles, total général, etc.
+*/
+.ligne-resume {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 16px 0;
+    border-bottom: 1px solid #ece3df;
+}
+
+
+/*
+   Ligne spéciale pour le total final.
+*/
+.ligne-resume.total {
+    font-size: 1.15rem;
+    color: #141414;
+}
+
+
+/*
+   Formulaire client dans le résumé.
+   Il permet de saisir nom, téléphone, email, adresse, etc.
+*/
+.formulaire-client {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 22px;
+}
+
+
+/*
+   Groupe de champ : label + input ou textarea.
+*/
+.groupe-champ {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+
+/*
+   Label des champs du formulaire.
+*/
+.groupe-champ label {
+    font-weight: 700;
+    color: #141414;
+}
+
+
+/*
+   Partie colorée dans les labels.
+   Souvent utilisée pour indiquer un champ obligatoire avec *.
+*/
+.groupe-champ span {
+    color: #ee1c47;
+}
+
+
+/*
+   Style des champs du formulaire.
+*/
+.groupe-champ input,
+.groupe-champ textarea {
+    border: 1px solid #ece3df;
+    border-radius: 14px;
+    padding: 12px 14px;
+    outline: none;
+}
+
+
+/*
+   Style appliqué quand l'utilisateur clique dans un champ.
+*/
+.groupe-champ input:focus,
+.groupe-champ textarea:focus {
+    border-color: #ee1c47;
+}
+
+
+/*
+   Style commun des boutons principaux.
+*/
+.bouton-valider,
+.bouton-vider,
+.bouton-retour {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    border-radius: 999px;
+    padding: 13px 18px;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+
+/*
+   Bouton principal de validation du panier.
+*/
+.bouton-valider {
+    background: #ee1c47;
+    color: #ffffff;
+}
+
+
+/*
+   Style du bouton valider quand il est désactivé.
+   Par exemple quand le panier est vide.
+*/
+.bouton-valider:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+/*
+   Bouton pour vider le panier ou retourner à une page.
+*/
+.bouton-vider,
+.bouton-retour {
+    margin-top: 12px;
+    width: 100%;
+    background: #141414;
+    color: #ffffff;
+}
+
+
+/*
+   Conteneurs des pages de confirmation et de liste de commandes.
+*/
+.conteneur-confirmation,
+.conteneur-liste-commandes {
+    padding: 45px 8%;
+}
+
+
+/*
+   Carte de confirmation après une action.
+*/
+.carte-confirmation {
+    max-width: 680px;
+    margin: 80px auto;
+    padding: 35px;
+    text-align: center;
+}
+
+
+/*
+   Total affiché sur une page de confirmation.
+*/
+.total-confirmation {
+    margin-top: 16px;
+    color: #ee1c47;
+}
+
+
+/*
+   Zone des boutons sur la page de confirmation.
+*/
+.actions-confirmation {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+}
+
+
+/*
+   Sur la page confirmation, le bouton retour n'a pas besoin de prendre toute la largeur.
+*/
+.actions-confirmation .bouton-retour {
+    width: auto;
+    margin-top: 0;
+}
+
+
+/*
+   En-tête de la liste des commandes.
+*/
+.entete-liste-commandes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+
+/*
+   Carte affichant une commande dans la liste.
+*/
+.carte-commande {
+    padding: 26px;
+    margin-bottom: 22px;
+}
+
+
+/*
+   Titre d'une carte commande.
+*/
+.carte-commande h2 {
+    color: #141414;
+    margin-bottom: 6px;
+}
+
+
+/*
+   Conteneur responsive pour les tableaux.
+   Permet de faire défiler le tableau horizontalement sur petits écrans.
+*/
+.table-responsive {
+    overflow-x: auto;
+    margin-top: 18px;
+}
+
+
+/*
+   Style général des tableaux.
+*/
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+}
+
+
+/*
+   Cellules des tableaux.
+*/
+th,
+td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ece3df;
+    vertical-align: top;
+}
+
+
+/*
+   En-tête des tableaux.
+*/
+th {
+    background: #fff7f4;
+}
+
+
+/*
+   Responsive tablette.
+   En dessous de 980px, le panier passe d'une mise en page à deux colonnes
+   à une seule colonne.
+*/
+@media (max-width: 980px) {
+    .conteneur-panier {
+        grid-template-columns: 1fr;
+    }
+
+    .resume-commande {
+        position: static;
+    }
+}
+
+
+/*
+   Responsive mobile.
+   En dessous de 700px :
+   - l'en-tête passe en colonne
+   - les marges sont réduites
+   - les articles du panier sont réorganisés
+*/
+@media (max-width: 700px) {
+    .entete-panier,
+    .navigation-panier,
+    .entete-liste-commandes {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .conteneur-panier,
+    .conteneur-confirmation,
+    .conteneur-liste-commandes {
+        padding: 25px 5%;
+    }
+
+    .article-panier {
+        grid-template-columns: 80px 1fr;
+    }
+
+    .controle-quantite,
+    .total-ligne,
+    .bouton-supprimer {
+        grid-column: 2;
+    }
+}

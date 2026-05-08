@@ -1,0 +1,462 @@
+/* paiement.css */
+/* 
+   Ce fichier gère le design de la page de paiement.
+   Il stylise :
+   - l'en-tête de la page paiement
+   - la carte principale du formulaire de paiement
+   - le résumé de la commande
+   - les moyens de paiement
+   - les champs du formulaire
+   - la partie responsive mobile
+*/
+
+
+/* 
+   Réinitialisation générale.
+   On enlève les marges et paddings par défaut du navigateur.
+   box-sizing: border-box permet de mieux contrôler les tailles des éléments.
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* 
+   Style général du corps de la page.
+   On définit la police, la couleur de fond, la couleur du texte
+   et l'espacement vertical des lignes.
+*/
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fff7f4;
+    color: #2f2f2f;
+    line-height: 1.6;
+}
+
+
+/* 
+   Style général des liens.
+   Les liens gardent la couleur de leur parent
+   et ne sont pas soulignés.
+*/
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* 
+   Les boutons, inputs et zones de texte héritent de la même police que le body.
+   Cela évite les styles différents par défaut du navigateur.
+*/
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+
+/* 
+   En-tête de la page paiement.
+   Il contient le logo et le lien de retour.
+*/
+.entete-paiement {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 18px 8%;
+    background: #ffffff;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+
+/* 
+   Logo ou nom de la boutique dans l'en-tête.
+*/
+.logo-paiement {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #141414;
+}
+
+
+/* 
+   Lien qui permet de revenir au panier.
+*/
+.lien-retour {
+    color: #ee1c47;
+    font-weight: 800;
+}
+
+
+/* 
+   Conteneur principal de la page paiement.
+   Il crée deux colonnes :
+   - à gauche : formulaire de paiement
+   - à droite : résumé de commande
+*/
+.conteneur-paiement {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 28px;
+    padding: 45px 8%;
+}
+
+
+/* 
+   Style commun de la carte paiement et du résumé de commande.
+   Les deux blocs ont un fond blanc, des coins arrondis et une ombre.
+*/
+.carte-paiement,
+.resume-commande {
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 18px 45px rgba(20, 20, 20, 0.10);
+}
+
+
+/* 
+   Espacement intérieur de la carte principale de paiement.
+*/
+.carte-paiement {
+    padding: 32px;
+}
+
+
+/* 
+   Bloc du résumé de commande.
+   position: sticky permet au résumé de rester visible pendant le scroll
+   sur les grands écrans.
+*/
+.resume-commande {
+    padding: 28px;
+    height: fit-content;
+    position: sticky;
+    top: 24px;
+}
+
+
+/* 
+   Petit titre au-dessus du titre principal.
+   Exemple : "Paiement obligatoire".
+*/
+.petit-titre {
+    color: #ee1c47;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+
+/* 
+   Titre principal de la carte paiement.
+   clamp() permet d'avoir une taille responsive :
+   minimum 2rem, maximum 3rem.
+*/
+.carte-paiement h1 {
+    color: #141414;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+    margin-bottom: 14px;
+}
+
+
+/* 
+   Bloc qui affiche le total à payer.
+   Il met le texte à gauche et le montant à droite.
+*/
+.bloc-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    margin: 24px 0;
+    padding: 20px;
+    background: #fff7f4;
+    border-radius: 18px;
+}
+
+
+/* 
+   Montant total affiché dans le bloc total.
+*/
+.bloc-total strong {
+    color: #ee1c47;
+    font-size: 1.5rem;
+}
+
+
+/* 
+   Style général des messages d'alerte.
+   Exemple : message d'avertissement pour expliquer que le paiement est simulé.
+*/
+.alerte {
+    padding: 15px;
+    border-radius: 16px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+
+/* 
+   Variante d'alerte de type avertissement.
+*/
+.alerte.avertissement {
+    background: #fff6da;
+    color: #856400;
+}
+
+
+/* 
+   Grille des moyens de paiement.
+   Elle affiche deux méthodes par ligne sur ordinateur.
+*/
+.grille-methodes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+
+/* 
+   Carte d'un moyen de paiement.
+   Exemple : Orange Money, MTN Money, carte bancaire, virement.
+*/
+.carte-methode {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px;
+    border: 2px solid #ece3df;
+    border-radius: 18px;
+    cursor: pointer;
+    background: #ffffff;
+}
+
+
+/* 
+   Effet au survol d'une méthode de paiement.
+*/
+.carte-methode:hover {
+    border-color: #ee1c47;
+}
+
+
+/* 
+   Position du bouton radio à l'intérieur de la carte méthode.
+*/
+.carte-methode input {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+}
+
+
+/* 
+   Style appliqué à la carte quand son bouton radio est sélectionné.
+   :has(input:checked) veut dire :
+   "sélectionner la carte qui contient un input coché".
+*/
+.carte-methode:has(input:checked) {
+    border-color: #ee1c47;
+    background: #fff0f3;
+}
+
+
+/* 
+   Style commun des icônes des moyens de paiement.
+*/
+.icone-methode {
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 26px;
+}
+
+
+/* 
+   Icône Orange Money.
+*/
+.icone-methode.orange {
+    background: #ff7900;
+}
+
+
+/* 
+   Icône MTN Mobile Money.
+*/
+.icone-methode.mtn {
+    background: #ffcc00;
+    color: #141414;
+}
+
+
+/* 
+   Icône carte bancaire.
+*/
+.icone-methode.carte {
+    background: #141414;
+}
+
+
+/* 
+   Icône virement bancaire.
+*/
+.icone-methode.banque {
+    background: #314e89;
+}
+
+
+/* 
+   Groupe de champ de formulaire.
+   Il contient généralement un label + un input ou textarea.
+*/
+.groupe-champ {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+
+/* 
+   Label des champs.
+*/
+.groupe-champ label {
+    font-weight: 800;
+    color: #141414;
+}
+
+
+/* 
+   Style des champs texte et textarea.
+*/
+.groupe-champ input,
+.groupe-champ textarea {
+    border: 1px solid #ece3df;
+    border-radius: 14px;
+    padding: 13px 15px;
+    outline: none;
+}
+
+
+/* 
+   Effet quand l'utilisateur clique dans un champ.
+*/
+.groupe-champ input:focus,
+.groupe-champ textarea:focus {
+    border-color: #ee1c47;
+}
+
+
+/* 
+   Bouton principal de paiement.
+*/
+.bouton-payer {
+    width: 100%;
+    border: none;
+    border-radius: 999px;
+    padding: 14px 20px;
+    background: #ee1c47;
+    color: #ffffff;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+
+/* 
+   Liste des articles dans le résumé de commande.
+*/
+.liste-articles {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+
+/* 
+   Ligne d'un article dans le résumé.
+   Le nom/quantité est à gauche, le total de ligne à droite.
+*/
+.ligne-article {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1px solid #ece3df;
+    padding-bottom: 12px;
+}
+
+
+/* 
+   Texte secondaire dans une ligne d'article.
+   Exemple : "2 × 25 000 FCFA".
+*/
+.ligne-article span {
+    display: block;
+    color: #707070;
+    font-size: 0.95rem;
+}
+
+
+/* 
+   Ligne finale du total dans le résumé.
+*/
+.ligne-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 2px solid #141414;
+    font-size: 1.15rem;
+}
+
+
+/* 
+   Responsive tablette.
+   En dessous de 980px, on passe de deux colonnes à une seule colonne.
+*/
+@media (max-width: 980px) {
+    .conteneur-paiement {
+        grid-template-columns: 1fr;
+    }
+
+    .resume-commande {
+        position: static;
+    }
+}
+
+
+/* 
+   Responsive mobile.
+   En dessous de 700px :
+   - l'en-tête passe en colonne
+   - les marges sont réduites
+   - les moyens de paiement passent en une colonne
+*/
+@media (max-width: 700px) {
+    .entete-paiement {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .conteneur-paiement {
+        padding: 25px 5%;
+    }
+
+    .grille-methodes {
+        grid-template-columns: 1fr;
+    }
+}
